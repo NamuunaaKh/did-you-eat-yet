@@ -1,26 +1,189 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* @keyframes wiggle {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out 3;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.menu-button {
+  @apply text-left w-full border rounded-xl p-4 hover:bg-yellow-100 transition-all shadow-sm hover:shadow-md;
 }
 
+.menu-button h2 {
+  @apply font-semibold text-lg;
+}
+
+.menu-button span {
+  @apply font-medium text-pink-500;
+}
+
+.menu-button p {
+  @apply text-gray-600 text-sm;
+} */
+
+/* Add this to your global CSS or styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  cursor: url('https://cur.cursors-4u.net/cursors/cur-2/cur116.cur'), auto; /* Cute pixel arrow */
+}
+
+button, a {
+  cursor: url('https://cur.cursors-4u.net/symbols/sym-1/sym49.cur'), pointer; /* Pixel Heart on hover */
+}
+
+/* Base page */
+body {
+  font-family: 'Georgia', serif;
+  background: #fef8f0;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* Menu container - two-page spread */
+.menu-container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 40px;
+  background: #fffdf7;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+  border: 1px solid #f0e6d2;
+}
+
+/* Individual page */
+.menu-page {
+  flex: 1;
+  padding: 0 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page header */
+.menu-header {
+  text-align: center;
+  font-size: 2em;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e2d7c3;
+  padding-bottom: 10px;
+  color: #8b3e2f;
+}
+
+/* Menu item styling */
+.menu-item {
+  display: flex;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px dashed #e2d7c3;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.menu-item:hover {
+  background: #fff3e6;
+  transform: translateX(5px);
+}
+
+.menu-item img {
+  width: 110px;
+  height: 80px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Menu item details */
+.menu-item-details h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 5px 0;
+  font-size: 1.15em;
+  font-weight: bold;
+}
+
+.menu-item-details h3 span {
+  color: #b03e3e; /* rich wine red for price */
+}
+
+.menu-item-details p {
+  margin: 0;
+  font-size: 0.95em;
+  color: #555;
+  font-style: italic;
+}
+
+/* Cart styling */
+.cart {
+  margin-top: 30px;
+  border-top: 2px solid #e2d7c3;
+  padding-top: 20px;
+}
+
+.cart h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3em;
+  margin-bottom: 10px;
+  color: #8b3e2f;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.order-button {
+  margin-top: 15px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 15px;
+  background-color: #d4a373; /* soft gold */
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.order-button:hover {
+  background-color: #c68c56;
+}
+
+.confirmation {
+  margin-top: 15px;
+  font-weight: bold;
+  color: green;
+  font-size: 1.1em;
+}
+
+/* Back button */
+.back-button {
+  display: block;
+  margin: 30px auto 0 auto;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background-color: #8b3e2f; /* deep red */
+  color: #fff;
+  font-size: 1em;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.back-button:hover {
+  background-color: #a14c3b;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .menu-container {
+    flex-direction: column;
+  }
 }
